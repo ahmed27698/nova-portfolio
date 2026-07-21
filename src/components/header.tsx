@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import MotionButton from "@/components/motion-button";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -27,12 +28,14 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <Link
-          href="/contact"
-          className="gradient-bg rounded-full px-5 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-        >
-          Get a Quote
-        </Link>
+        <MotionButton>
+          <Link
+            href="/contact"
+            className="gradient-bg block rounded-full px-5 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            Get a Quote
+          </Link>
+        </MotionButton>
       </div>
     </header>
   );

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
+import Reveal from "@/components/reveal";
+import HoverLift from "@/components/hover-lift";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -40,32 +42,37 @@ export default function ContactPage() {
   return (
     <section className="px-6 py-24">
       <div className="mx-auto max-w-3xl text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight">
-          Let&apos;s <span className="gradient-text">talk</span>
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-foreground/70">
-          Tell us about your business and what you&apos;re looking to build.
-          We typically reply within a day.
-        </p>
+        <Reveal>
+          <h1 className="text-4xl font-extrabold tracking-tight">
+            Let&apos;s <span className="gradient-text">talk</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-foreground/70">
+            Tell us about your business and what you&apos;re looking to
+            build. We typically reply within a day.
+          </p>
+        </Reveal>
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2">
-          {contactMethods.map((method) => (
-            <a
-              key={method.label}
-              href={method.href}
-              target={method.href.startsWith("http") ? "_blank" : undefined}
-              rel={
-                method.href.startsWith("http")
-                  ? "noopener noreferrer"
-                  : undefined
-              }
-              className="rounded-2xl border border-black/10 p-6 text-left transition-colors hover:border-accent/50 dark:border-white/10"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent">
-                {method.label}
-              </p>
-              <p className="mt-2 font-medium">{method.value}</p>
-            </a>
+          {contactMethods.map((method, index) => (
+            <Reveal key={method.label} delay={index * 60}>
+              <HoverLift>
+                <a
+                  href={method.href}
+                  target={method.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    method.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="block rounded-2xl border border-black/10 p-6 text-left transition-colors hover:border-accent/50 dark:border-white/10"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+                    {method.label}
+                  </p>
+                  <p className="mt-2 font-medium">{method.value}</p>
+                </a>
+              </HoverLift>
+            </Reveal>
           ))}
         </div>
       </div>
